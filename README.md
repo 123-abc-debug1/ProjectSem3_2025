@@ -27,3 +27,9 @@ python scripts/prepare_no_watering.py
 ```
 
 The script validates the raw file, standardizes timestamp formatting, and keeps all 672 rows. It writes [the cleaned CSV](data/no-watering-clean.csv) with both raw and smoothed soil moisture. Smoothing averages the current and previous five readings, using the available readings at the start. The [comparison figure](docs/figures/no-watering-denoising.png) shows the full trend and a two-day detail. The original CSV is preserved.
+
+### Linear regression
+
+Run `python scripts/linear_regression.py` with NumPy and Pillow to reproduce the
+30-minute-ahead baseline. The [results](docs/linear-regression-results.md) describe
+the chronological splits and link to the test forecast figure.
