@@ -13,3 +13,5 @@ py scripts/day1_data.py validate data/missing.csv
 The last command intentionally checks missing-file handling and should exit with code 1. The CSV contains 672 half-hourly synthetic observations across 14 calendar dates. The timestamps are fixed simulation inputs. Soil moisture is a simulated percentage, temperature is in degrees Celsius, and air relative humidity is a percentage. The series represents a no-watering scenario. It is suitable for testing the analysis workflow. Raspberry Pi observations and hardware setup are pending.
 
 See [Sprint backlog](docs/sprint-backlog.md), [Sprint workbook](docs/sprint-burndown.xlsx), and [Day 1 evidence](docs/evidence/day01.txt).
+
+The [validation evidence image](docs/evidence/01-data-validation.png) is rendered from the recorded command output.
