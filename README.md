@@ -17,3 +17,13 @@ See [Sprint backlog](docs/sprint-backlog.md), [Sprint workbook](docs/sprint-burn
 The [validation evidence image](docs/evidence/01-data-validation.png) is rendered from the recorded command output.
 
 See the [Day 2 data source review](docs/day02-data-review.md) for the input checks and physical collection option.
+
+### Cleaning and denoising
+
+Run with Python 3 and Pillow 10.1 or newer:
+
+```powershell
+python scripts/prepare_no_watering.py
+```
+
+The script validates the raw file, standardizes timestamp formatting, and keeps all 672 rows. It writes [the cleaned CSV](data/no-watering-clean.csv) with both raw and smoothed soil moisture. Smoothing averages the current and previous five readings, using the available readings at the start. The [comparison figure](docs/figures/no-watering-denoising.png) shows the full trend and a two-day detail. The original CSV is preserved.
