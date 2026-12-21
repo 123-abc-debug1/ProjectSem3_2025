@@ -15,3 +15,5 @@ The last command intentionally checks missing-file handling and should exit with
 See [Sprint backlog](docs/sprint-backlog.md), [Sprint workbook](docs/sprint-burndown.xlsx), and [Day 1 evidence](docs/evidence/day01.txt).
 
 The [validation evidence image](docs/evidence/01-data-validation.png) is rendered from the recorded command output.
+
+See the [Day 2 data source review](docs/day02-data-review.md) for the input checks and physical collection option.
