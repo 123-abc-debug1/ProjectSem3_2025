@@ -1,0 +1,15 @@
+Day 1 | Executed data checks
+
+> python scripts/day1_data.py generate data/day1-simulated.csv
+Created 672 synthetic observations: data/day1-simulated.csv
+Exit code: 0
+
+> python scripts/day1_data.py validate data/day1-simulated.csv
+PASS: 672 synthetic observations at 30-minute intervals
+Range: 2025-01-01T00:00:00+00:00 to 2025-01-14T23:30:00+00:00
+Exit code: 0
+
+> python scripts/day1_data.py validate data/missing.csv
+ERROR: CSV file not found: data/missing.csv
+Exit code: 1
+
