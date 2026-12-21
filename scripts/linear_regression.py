@@ -61,6 +61,22 @@ def metrics(actual, predicted):
     return np.mean(np.abs(residual)), np.sqrt(np.mean(residual ** 2))
 
 
+def min_max_parameters(training):
+    minimum = training.min(axis=0)
+    span = training.max(axis=0) - minimum
+    if np.any(span == 0):
+        raise ValueError("Cannot scale a constant training variable")
+    return minimum, span
+
+
+def normalize_inputs(features, training):
+    minimum, span = min_max_parameters(training)
+    scaled = (features - minimum) / span
+    # Bound air temperature and humidity without flattening late soil drying.
+    scaled[:, :2] = np.clip(scaled[:, :2], 0, 1)
+    return scaled
+
+
 def main():
     with (ROOT / "data/no-watering-clean.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
@@ -79,11 +95,8 @@ def main():
     splits = {"Train": day <= 10, "Validation": (day > 10) & (day <= 12), "Test": day > 12}
 
     train = splits["Train"]
-    center, scale = inputs[train].mean(axis=0), inputs[train].std(axis=0)
-    if np.any(scale == 0):
-        raise ValueError("Constant training feature")
-    standardized = (inputs - center) / scale
-    design = np.column_stack((np.ones(len(inputs)), standardized))
+    normalized = normalize_inputs(inputs, inputs[train])
+    design = np.column_stack((np.ones(len(inputs)), normalized))
     coefficients, _, rank, _ = np.linalg.lstsq(design[train], targets[train], rcond=None)
     if rank != design.shape[1]:
         raise ValueError("Training design is rank deficient")
@@ -94,7 +107,7 @@ def main():
         "",
         "Synthetic no-watering scenario. Forecast horizon: 30 minutes. The target is the next raw soil moisture reading.",
         "Inputs are the current air temperature, relative humidity, raw soil moisture, and its trailing mean.",
-        "The mean and population standard deviation for standardization use training inputs only.",
+        "Min-max parameters are fitted on training inputs only. Air temperature and relative humidity are clipped to [0, 1]. Soil moisture inputs retain values outside the training range.",
         "Partitions are assigned by target timestamp. A boundary forecast can use the preceding observed reading.",
         "Testing uses one-step-ahead forecasts with the latest actual observation available at each step.",
         "Persistence predicts the next reading will equal the latest raw reading.",

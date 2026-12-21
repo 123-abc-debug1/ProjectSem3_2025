@@ -4,7 +4,9 @@ from datetime import datetime, timedelta
 
 import numpy as np
 
-from linear_regression import FEATURES, ROOT, TARGET, metrics, plot_predictions
+from linear_regression import (
+    FEATURES, ROOT, TARGET, metrics, min_max_parameters, normalize_inputs, plot_predictions,
+)
 
 WINDOW = 6
 HIDDEN = 16
@@ -97,13 +99,13 @@ def main():
     # The last training target is at index 479. Its input ends at index 478.
     train_end = WINDOW + int(train.sum()) - 1
     train_features = features[:train_end]
-    x = (features - train_features.mean(axis=0)) / train_features.std(axis=0)
+    x = normalize_inputs(features, train_features)
     windows = np.stack([x[i - WINDOW:i] for i in range(WINDOW, len(x))])
-    center, scale = targets[train].mean(), targets[train].std()
-    y = (targets - center) / scale
+    minimum, span = min_max_parameters(targets[train])
+    y = (targets - minimum) / span
     params, best_epoch = fit(windows[train], y[train], windows[validation], y[validation])
     actual = targets[test]
-    predicted = forward(windows[test], params)[0] * scale + center
+    predicted = forward(windows[test], params)[0] * span + minimum
     times = [time for time, selected in zip(target_times, test) if selected]
     linear = np.array([float(row["predicted_pct"]) for row in baseline])
     persistence = np.array([float(row["persistence_pct"]) for row in baseline])
@@ -125,7 +127,7 @@ def main():
     lines = [
         "# LSTM and linear regression comparison", "",
         "Synthetic no-watering series. Both models forecast the next raw soil moisture reading 30 minutes ahead using observations available at forecast time.",
-        "The LSTM uses six consecutive readings of the same four inputs used by the linear model. Input and target scaling are fitted on training data only.",
+        "The LSTM uses six consecutive readings of the same four inputs used by the linear model. Input and target min-max scaling use training data only. Temperature and relative humidity inputs are clipped to [0, 1]. Soil moisture inputs and targets retain values outside the training range.",
         f"A single LSTM layer with {HIDDEN} units was trained with Adam (learning rate 0.003, seed {SEED}). Epoch {best_epoch} of {EPOCHS} was selected by validation MSE.",
         f"Target days 1-10, 11-12, and 13-14 contain {train.sum()}, {validation.sum()}, and {test.sum()} LSTM forecasts respectively. Six initial observations supply the first input sequence.",
         "The evaluation uses the same 96 test targets for every method and updates inputs with observed readings at each step.",

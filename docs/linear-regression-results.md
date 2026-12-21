@@ -2,7 +2,7 @@
 
 Synthetic no-watering scenario. Forecast horizon: 30 minutes. The target is the next raw soil moisture reading.
 Inputs are the current air temperature, relative humidity, raw soil moisture, and its trailing mean.
-The mean and population standard deviation for standardization use training inputs only.
+Min-max parameters are fitted on training inputs only. Air temperature and relative humidity are clipped to [0, 1]. Soil moisture inputs retain values outside the training range.
 Partitions are assigned by target timestamp. A boundary forecast can use the preceding observed reading.
 Testing uses one-step-ahead forecasts with the latest actual observation available at each step.
 Persistence predicts the next reading will equal the latest raw reading.
