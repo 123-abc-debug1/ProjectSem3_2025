@@ -33,3 +33,8 @@ The script validates the raw file, standardizes timestamp formatting, and keeps 
 Run `python scripts/linear_regression.py` with NumPy and Pillow to reproduce the
 30-minute-ahead baseline. The [results](docs/linear-regression-results.md) describe
 the chronological splits and link to the test forecast figure.
+
+### LSTM comparison
+
+Run `python scripts/lstm.py` after the linear baseline to train the NumPy LSTM
+and reproduce the [model comparison](docs/lstm-comparison.md).

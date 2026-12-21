@@ -12,17 +12,19 @@ FEATURES = ("temperature_c", "relative_humidity_pct", "soil_moisture_pct",
 TARGET = "soil_moisture_pct"
 
 
-def plot_predictions(times, actual, predicted):
+def plot_predictions(times, actual, predicted, lstm=None):
     image = Image.new("RGB", (1500, 780), "white")
     draw = ImageDraw.Draw(image)
     title = ImageFont.load_default(size=43)
     font = ImageFont.load_default(size=25)
     ink, muted = "#172C43", "#53667A"
-    draw.text((110, 45), "Linear regression | 30-minute soil moisture forecast", font=title, fill=ink)
+    heading = "Model comparison" if lstm is not None else "Linear regression"
+    draw.text((110, 45), f"{heading} | 30-minute soil moisture forecast", font=title, fill=ink)
     draw.text((110, 107), "Simulation days 13-14 | Held-out no-watering observations", font=font, fill=muted)
     left, top, right, bottom = 110, 240, 1420, 640
-    low = np.floor(min(actual.min(), predicted.min()))
-    high = np.ceil(max(actual.max(), predicted.max()))
+    curves = [actual, predicted] if lstm is None else [actual, predicted, lstm]
+    low = np.floor(min(curve.min() for curve in curves))
+    high = np.ceil(max(curve.max() for curve in curves))
 
     def x_pos(index):
         return left + (right - left) * index / (len(times) - 1)
@@ -40,14 +42,18 @@ def plot_predictions(times, actual, predicted):
         draw.text((x_pos(index), 660), times[index].strftime("%b %d %H:%M"),
                   font=font, fill=muted, anchor="mt")
     draw.text((765, 730), "Simulation time (UTC)", font=font, fill=ink, anchor="mm")
-    for values, color, label, legend_x in (
+    series = [
         (actual, "#A75321", "Observed simulation", 110),
         (predicted, "#00668A", "Linear regression", 440),
-    ):
+    ]
+    if lstm is not None:
+        series.append((lstm, "#71388C", "LSTM", 740))
+    for values, color, label, legend_x in series:
         draw.line((legend_x, 165, legend_x + 44, 165), fill=color, width=5)
         draw.text((legend_x + 55, 165), label, font=font, fill=ink, anchor="lm")
         draw.line([(x_pos(i), y_pos(v)) for i, v in enumerate(values)], fill=color, width=4)
-    image.save(ROOT / "docs/figures/linear-regression-test.png", dpi=(160, 160))
+    filename = "model-comparison-test.png" if lstm is not None else "linear-regression-test.png"
+    image.save(ROOT / "docs/figures" / filename, dpi=(160, 160))
 
 
 def metrics(actual, predicted):
