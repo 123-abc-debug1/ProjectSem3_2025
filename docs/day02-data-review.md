@@ -1,6 +1,6 @@
 # Day 2 | Data source review
 
-The provisional dataset is [day1-simulated.csv](../data/day1-simulated.csv). It was generated with a fixed seed of 42 by [day1_data.py](../scripts/day1_data.py). The simulation uses daily variation for air temperature and relative humidity and a drying trend for soil moisture, with random noise. It represents a no-watering scenario with synthetic timestamps. Its patterns and any later model results describe this simulation.
+The forecast models use [day1-simulated.csv](../data/day1-simulated.csv). It was generated with a fixed seed of 42 by [day1_data.py](../scripts/day1_data.py). The simulation uses daily variation for air temperature and relative humidity and a drying trend for soil moisture, with random noise. It represents a no-watering scenario with synthetic timestamps. The dates describe the simulated drying period. Git history records the project timeline separately.
 
 ## Input checks
 
@@ -15,8 +15,8 @@ The provisional dataset is [day1-simulated.csv](../data/day1-simulated.csv). It 
 | Air relative humidity | 48.29 to 75.74% |
 | Soil moisture | 31.96 to 58.57% |
 
-## Physical collection option
+## How the data were used
 
-Hardware availability is pending. If a Raspberry Pi and suitable sensors are available, first confirm the sensor models and verify a timestamped reading for soil moisture, air temperature, and air relative humidity. An analog soil probe needs a compatible ADC. Then record readings every 30 minutes for at least 48 hours without watering and keep the raw file separate from the synthetic CSV. Save a setup photo and an initial terminal reading as report evidence if physical collection is performed.
+[Data preparation](../scripts/prepare_no_watering.py) preserves the original CSV and writes [all 672 rows](../data/no-watering-clean.csv) with the source label and a trailing soil moisture mean. The [forecast comparison](lstm-comparison.md) covers the last two days of this series.
 
-The synthetic CSV is ready for the next data preparation step if physical collection is unavailable. Keep the source label and raw file when creating any processed output.
+The [Wokwi demonstration](../simulation/) uses a separate, interactive sensor model. Changing its soil moisture slider tests the Pico sampling code. The demonstration supplies no training or test rows. No physical soil moisture measurements were collected.
