@@ -1,0 +1,8 @@
+{
+  "name": "Soil probe",
+  "author": "ProjectSem3",
+  "pins": ["", "", "", "", "GND", "SCL", "SDA", "VCC"],
+  "controls": [
+    { "id": "moisture", "label": "Relative soil moisture (%)", "type": "range", "min": 0, "max": 100, "step": 1 }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "author": "ProjectSem3",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-pi-pico", "id": "pico", "top": 0, "left": 0, "attrs": { "env": "micropython-20231227-v1.22.0" } },
+    { "type": "chip-soil", "id": "soil", "top": 44, "left": -155, "attrs": { "moisture": "65" } },
+    { "type": "wokwi-dht22", "id": "air", "top": 12, "left": 185, "attrs": { "temperature": "24", "humidity": "55" } }
+  ],
+  "connections": [
+    [ "soil:VCC", "pico:3V3", "red", ["h14","v-77","h190","v60"] ],
+    [ "soil:SDA", "pico:GP4", "green", ["h31","v0"] ],
+    [ "soil:SCL", "pico:GP5", "blue", ["h23","v0"] ],
+    [ "soil:GND", "pico:GND.2", "black", ["h15","v0"] ],
+    [ "air:VCC", "pico:3V3", "red", ["v14","h-36","v-78"] ],
+    [ "air:SDA", "pico:GP16", "orange", ["v79"] ],
+    [ "air:GND", "pico:GND.5", "black", ["v60"] ]
+  ],
+  "dependencies": {}
+}
