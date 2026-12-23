@@ -15,4 +15,3 @@ LSTM configuration: one layer with 16 units, Adam learning rate 0.003, seed 42; 
 | Air relative humidity | % | 12.9803 | 14.4385 | 1.0326 | 1.3146 | 1.0651 | 1.3396 |
 
 ![12-hour forecast comparison](docs/figures/forecast-12h-temperature-humidity.png)
-

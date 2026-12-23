@@ -66,4 +66,3 @@ The [simulation](simulation/) uses a Raspberry Pi Pico, a simulated I²C soil pr
 The [Sprint backlog](docs/sprint-backlog.md) tracks one two-week Sprint. The [Excel workbook](docs/sprint-burndown.xlsx) compares the original 28-hour plan with a **simulated 18-hour schedule**. The green line shows the unused time budget. The separate **Actual Effort** sheet records retrospective estimates. No daily timesheet was kept.
 
 The English report is in draft. The video, final PDF and submission review remain open.
-
