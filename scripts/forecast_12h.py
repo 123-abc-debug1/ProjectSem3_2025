@@ -33,11 +33,11 @@ def load_data():
     return timestamps, features
 
 
-def forecast_inputs(features, target_indices):
+def forecast_inputs(features, target_indices, train):
     origins = target_indices - HORIZON
     if np.any(origins < WINDOW - 1):
         raise ValueError("A forecast origin does not have six history readings")
-    minimum, span = min_max_parameters(features[origins])
+    minimum, span = min_max_parameters(features[:origins[train].max() + 1])
     normalized = (features - minimum) / span
     normalized[:, :2] = np.clip(normalized[:, :2], 0, 1)
     windows = np.stack([normalized[i - WINDOW + 1:i + 1] for i in origins])
@@ -116,10 +116,11 @@ def main():
     # The timestamp being predicted determines the split. The forecast origin
     # is exactly 12 hours earlier, so no target uses observations from after it.
     target_indices = np.arange(HORIZON + WINDOW - 1, len(timestamps))
-    origins, x, windows = forecast_inputs(features, target_indices)
+
     target_times = [timestamps[i] for i in target_indices]
     day = np.asarray([(t - timestamps[0]).days + 1 for t in target_times])
     train = day <= 10
+    origins, x, windows = forecast_inputs(features, target_indices, train)
     validation = (day > 10) & (day <= 12)
     test = day > 12
     if (train.sum(), validation.sum(), test.sum()) != (451, 96, 96):
@@ -182,7 +183,7 @@ def main():
 
     figure = plot_results([t for t, keep in zip(target_times, test) if keep],
                           all_observed, all_predictions)
-    report.extend(["", f"![12-hour forecast comparison]({figure.relative_to(ROOT).as_posix()})", ""])
+    report.extend(["", f"![12-hour forecast comparison]({figure.relative_to(ROOT / "docs").as_posix()})", ""])
     results_path = ROOT / "docs/forecast-12h-results.md"
     results_path.write_text("\n".join(report), encoding="utf-8")
     print("\n".join(report[:12]))
