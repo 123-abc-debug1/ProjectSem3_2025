@@ -1,7 +1,7 @@
 # 12-hour air temperature and relative-humidity forecasts
 
 This is a separate forecast task from the existing 30-minute soil-moisture comparison. It uses the same 672-row synthetic no-watering series.
-The target is the air temperature or relative humidity 24 half-hour samples (12 hours) after the forecast origin. At each test origin, only readings available at that origin are used. The linear model uses the latest four-feature observation; the LSTM uses the latest six observations (three hours).
+The target is the air temperature or relative humidity 24 half-hour samples (12 hours) after the forecast origin. At each test origin, only readings available at that origin are used. The linear model uses the latest four-feature observation; the LSTM uses the six latest observations sampled every 30 minutes.
 Target timestamps are split chronologically: days 1-10 for training, 11-12 for validation, and 13-14 for testing. Input scaling and LSTM target scaling are fitted on training data only. Each method is evaluated on the same 96 test targets for each variable.
 All readings are synthetic. The results do not establish performance with a physical sensor.
 
