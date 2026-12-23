@@ -60,7 +60,7 @@ def plot_results(times, observed, predictions):
     small = ImageFont.load_default(size=20)
     ink, muted = "#172C43", "#53667A"
     draw.text((100, 38), "12-hour air-condition forecasts", font=title_font, fill=ink)
-    draw.text((100, 92), "Synthetic no-watering data | held-out target days 13-14", font=font, fill=muted)
+    draw.text((100, 92), "Synthetic no-watering data | test days 13-14 | target times UTC", font=font, fill=muted)
     colours = {"Observed": "#A75321", "Linear regression": "#00668A",
                "LSTM": "#71388C", "Persistence": "#667788"}
     for name, colour, x in (("Observed", colours["Observed"], 110),
@@ -105,8 +105,6 @@ def plot_results(times, observed, predictions):
             draw.line([(px(i), py(value)) for i, value in enumerate(values)],
                       fill=colour, width=3)
 
-    draw.text((800, 1105), "Target timestamps in simulation time (UTC)",
-              font=small, fill=ink, anchor="mm")
     output = ROOT / "docs/figures/forecast-12h-temperature-humidity.png"
     output.parent.mkdir(parents=True, exist_ok=True)
     image.save(output, dpi=(160, 160))
