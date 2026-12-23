@@ -16,6 +16,14 @@ All three methods use the same test timestamps and the latest available observat
 
 See the [test predictions](data/lstm-test.csv), [descriptive statistics and linear baseline](docs/linear-regression-results.md) and [LSTM evaluation](docs/lstm-comparison.md).
 
+## Twelve-hour air forecasts
+
+To address the temperature and humidity trend requirement, a separate experiment predicts air temperature and relative humidity 12 hours ahead. Linear regression and LSTM use the same 96 held-out target timestamps for each variable. Input scaling is fitted on training data only. The readings remain synthetic; this analysis does not validate physical sensors.
+
+![Observed and predicted air temperature and relative humidity 12 hours ahead](docs/figures/forecast-12h-temperature-humidity.png)
+
+See the [12-hour results and errors](docs/forecast-12h-results.md) and [test predictions](data/forecast-12h-test.csv). Run `python scripts/forecast_12h.py` to regenerate these outputs.
+
 ## Data and preprocessing
 
 The [original CSV](data/day1-simulated.csv) contains 672 synthetic observations at 30-minute intervals over 14 simulated days. A Python generator produced this series independently of the Wokwi circuit. The [data review](docs/day02-data-review.md) documents the source and validation checks.
@@ -38,6 +46,7 @@ python scripts/prepare_no_watering.py
 python scripts/plot_air_conditions.py
 python scripts/linear_regression.py
 python scripts/lstm.py
+python scripts/forecast_12h.py
 ```
 
 Run the linear model first because the LSTM script checks its test timestamps and observed values against the linear model's output. To regenerate the raw series separately, run `python scripts/day1_data.py generate data/recreated.csv` with an unused output path.
@@ -57,3 +66,4 @@ The [simulation](simulation/) uses a Raspberry Pi Pico, a simulated I²C soil pr
 The [Sprint backlog](docs/sprint-backlog.md) tracks one two-week Sprint. The [Excel workbook](docs/sprint-burndown.xlsx) compares the original 28-hour plan with a **simulated 18-hour schedule**. The green line shows the unused time budget. The separate **Actual Effort** sheet records retrospective estimates. No daily timesheet was kept.
 
 The English report is in draft. The video, final PDF and submission review remain open.
+
